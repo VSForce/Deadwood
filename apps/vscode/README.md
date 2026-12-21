@@ -5,7 +5,7 @@ Find unused imports, unused declarations and files unreachable from known entry 
 ## Review a project
 
 1. Open a trusted local folder in VS Code Desktop. Save outstanding edits.
-2. Select the ghost icon in the Activity Bar and choose **Scan workspace**. For results limited to the active file, choose **Current file**. Both actions check references across the folder.
+2. Select the Deadwood skull icon in the Activity Bar and choose **Scan workspace**. For results limited to the active file, choose **Current file**. Both actions check references across the folder.
 3. Filter by name, path or rule. Select a finding to jump to its location. Expand the confidence label to review the evidence and limitations. The **Problems** view also lists findings.
 
 Scans run in a separate worker. Use **Cancel scan** to stop a scan and **Clear** to remove the results. Remote and virtual workspaces are unsupported.

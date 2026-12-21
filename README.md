@@ -25,7 +25,7 @@ Both use the same read-only analyzer. Scans run on your machine without an API k
 ## Quick start
 
 1. Obtain a Deadwood VSIX or [build it from this repository](#develop-and-contribute). In VS Code Desktop 1.105 or later, choose **Extensions → … → Install from VSIX…** and select the file.
-2. Open a trusted local project folder. Save any edits and select the ghost icon in the Activity Bar.
+2. Open a trusted local project folder. Save any edits and select the Deadwood skull icon in the Activity Bar.
 3. Choose **Scan workspace**. Filter by name, rule or path. Select a finding to open the code, or expand its confidence label to review the evidence and limitations.
 
 **Current file** resolves references across the folder and shows findings for the active file. For the example below, open [tests/fixtures/mixed](tests/fixtures/mixed) as the workspace folder.

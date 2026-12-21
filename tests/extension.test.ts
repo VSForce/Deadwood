@@ -21,9 +21,14 @@ it("ships the user supplied mark and MCP implementation with the editor", () => 
   const manifest = JSON.parse(readFileSync("apps/vscode/package.json", "utf8"));
   expect(manifest.contributes.views.deadwood[0].type).toBe("webview");
   expect(manifest.contributes.mcpServerDefinitionProviders[0].id).toBe("deadwood.local");
+  expect(manifest.displayName).toBe("Deadwood");
+  expect(manifest.icon).toBe("dist/deadwood.png");
   expect(
-    readFileSync("apps/vscode/dist/deadwood.png").equals(readFileSync("docs/assets/deadwood.png")),
+    readFileSync(`apps/vscode/${manifest.icon}`).equals(readFileSync("docs/assets/deadwood.png")),
   ).toBe(true);
+  const container = manifest.contributes.viewsContainers.activitybar[0];
+  expect(container).toMatchObject({ id: "deadwood", icon: "media/deadwood.svg" });
+  expect(readFileSync(`apps/vscode/${container.icon}`, "utf8")).toContain("<svg");
   expect(
     readFileSync("apps/vscode/dist/deadwood-mcp.cjs").equals(
       readFileSync("apps/mcp/dist/deadwood-mcp.cjs"),

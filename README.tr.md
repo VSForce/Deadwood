@@ -25,7 +25,7 @@ Eski modülü hâlâ çağıran bir yer var mı? Deadwood importları ve sembol 
 ## Hızlı başlangıç
 
 1. Deadwood VSIX dosyasını edinin veya [kaynaktan oluşturun](#geliştirme). VS Code masaüstünde (1.105 veya üzeri) **Extensions → … → Install from VSIX…** yoluyla dosyayı seçin.
-2. Güvendiğiniz yerel proje klasörünü açın. Değişikliklerinizi kaydedin ve soldaki hayalet simgesine tıklayın.
+2. Güvendiğiniz yerel proje klasörünü açın. Değişikliklerinizi kaydedin ve soldaki Deadwood kafatası simgesine tıklayın.
 3. **Scan workspace** ile klasörü tarayın. Ada, kurala veya yola göre filtreleyin. Bulguya tıklayarak ilgili satıra gidin. Güven düzeyini genişleterek kanıtları ve sınırlamaları inceleyin.
 
 **Current file** seçeneği, başvuruları çözmek için klasörün tamamını tarar ve yalnızca açık dosyanın sonuçlarını gösterir. Kaydettikten sonra yeniden tarama için `deadwood.scanOnSave` ayarını açabilirsiniz. Bu özellik varsayılan olarak kapalıdır.

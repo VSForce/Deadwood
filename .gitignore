@@ -5,5 +5,7 @@ coverage/
 .pnpm-store/
 *.log
 .env*
+.deadwood/
+/DEADWOOD_CONTEXT.md
 .ghostcode/
 /GHOSTCODE_CONTEXT.md

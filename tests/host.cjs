@@ -3,8 +3,10 @@ const fs = require("node:fs");
 const vscode = require("vscode");
 
 exports.run = async () => {
-  const extension = vscode.extensions.getExtension("VSForce.deadwood");
-  assert.ok(extension);
+  const { publisher, name } = require("../apps/vscode/package.json");
+  const id = `${publisher}.${name}`;
+  const extension = vscode.extensions.getExtension(id);
+  assert.ok(extension, `Missing extension: ${id}`);
   const api = await extension.activate();
   const root = vscode.workspace.workspaceFolders[0].uri;
   const start = vscode.Uri.joinPath(root, "src", "start.ts");
