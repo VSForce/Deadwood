@@ -7,7 +7,13 @@
 <p align="center">
   <strong>Kod değişikliklerinden sonra geride kalan parçaları bul.</strong><br/>
   JavaScript ve TypeScript · VS Code eklentisi · Yerel MCP<br/><br/>
-  <strong><a href="https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood">VS Code Marketplace’ten yükle</a></strong>
+  <strong><a href="https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood">VS Code Marketplace’ten yükle</a></strong> · <strong><a href="https://open-vsx.org/extension/k1yr5/deadwood">Open VSX</a></strong>
+</p>
+
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood"><img src="https://vsmarketplacebadges.dev/version-short/k1yr5.deadwood.svg?style=flat-square" alt="VS Code Marketplace" /></a>
+  <a href="https://open-vsx.org/extension/k1yr5/deadwood"><img src="https://img.shields.io/open-vsx/v/k1yr5/deadwood?style=flat-square&label=Open%20VSX" alt="Open VSX Sürümü" /></a>
+  <a href="https://open-vsx.org/extension/k1yr5/deadwood"><img src="https://img.shields.io/open-vsx/dt/k1yr5/deadwood?style=flat-square&label=Open%20VSX%20indirme" alt="Open VSX İndirme Sayısı" /></a>
 </p>
 
 <p align="center">
@@ -25,7 +31,7 @@ Eski modülü hâlâ çağıran bir yer var mı? Deadwood importları ve sembol 
 
 ## Hızlı başlangıç
 
-1. [Deadwood’un Marketplace sayfasını](https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood) açıp **Install** düğmesine tıklayın. VS Code masaüstünde (1.105 veya üzeri) **Extensions** bölümünde `@id:k1yr5.deadwood` aramasıyla da eklentiyi bulabilirsiniz.
+1. Deadwood’u [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood) veya [Open VSX Registry](https://open-vsx.org/extension/k1yr5/deadwood) (Cursor, Windsurf, VSCodium, Antigravity) üzerinden yükleyin. VS Code masaüstünde (1.105 veya üzeri) **Extensions** bölümünde `@id:k1yr5.deadwood` aramasıyla da eklentiyi bulabilirsiniz.
 2. Güvendiğiniz yerel proje klasörünü açın. Değişikliklerinizi kaydedin ve soldaki Deadwood kafatası simgesine tıklayın.
 3. **Scan workspace** ile klasörü tarayın. Ada, kurala veya yola göre filtreleyin. Bulguya tıklayarak ilgili satıra gidin. Güven düzeyini genişleterek kanıtları ve sınırlamaları inceleyin.
 

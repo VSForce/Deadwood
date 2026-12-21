@@ -7,7 +7,13 @@
 <p align="center">
   <strong>Find code left behind after a refactor.</strong><br/>
   JavaScript &amp; TypeScript · VS Code extension · Local MCP<br/><br/>
-  <strong><a href="https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood">Install from the VS Code Marketplace</a></strong>
+  <strong><a href="https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood">Install from VS Code Marketplace</a></strong> · <strong><a href="https://open-vsx.org/extension/k1yr5/deadwood">Open VSX</a></strong>
+</p>
+
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood"><img src="https://vsmarketplacebadges.dev/version-short/k1yr5.deadwood.svg?style=flat-square" alt="VS Code Marketplace" /></a>
+  <a href="https://open-vsx.org/extension/k1yr5/deadwood"><img src="https://img.shields.io/open-vsx/v/k1yr5/deadwood?style=flat-square&label=Open%20VSX" alt="Open VSX Version" /></a>
+  <a href="https://open-vsx.org/extension/k1yr5/deadwood"><img src="https://img.shields.io/open-vsx/dt/k1yr5/deadwood?style=flat-square&label=Open%20VSX%20downloads" alt="Open VSX Downloads" /></a>
 </p>
 
 <p align="center">
@@ -25,7 +31,7 @@ Both use the same read-only analyzer. Scans run on your machine without an API k
 
 ## Quick start
 
-1. Open [Deadwood on the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood) and select **Install**. You can also search for `@id:k1yr5.deadwood` in the **Extensions** view in VS Code Desktop 1.105 or later.
+1. Install Deadwood from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood) or [Open VSX Registry](https://open-vsx.org/extension/k1yr5/deadwood) (Cursor, Windsurf, VSCodium, Antigravity). You can also search for `@id:k1yr5.deadwood` in the **Extensions** view in VS Code Desktop 1.105 or later.
 2. Open a trusted local project folder. Save any edits and select the Deadwood skull icon in the Activity Bar.
 3. Choose **Scan workspace**. Filter by name, rule or path. Select a finding to open the code, or expand its confidence label to review the evidence and limitations.
 
