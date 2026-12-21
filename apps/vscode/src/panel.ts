@@ -51,7 +51,7 @@ export class Panel implements vscode.WebviewViewProvider {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="${asset(media, "panel.css")}">
 </head><body>
-<header><img alt="" width="44" height="44" src="${asset(dist, "ghost.png")}">
+<header><img alt="" width="44" height="44" src="${asset(dist, "deadwood.png")}">
 <div><h1>Deadwood</h1><span id="folder"></span></div></header>
 <div class="buttons"><button class="primary" id="scan">Scan workspace</button><button id="file">Current file</button></div>
 <div role="status" aria-live="polite" id="status"></div>

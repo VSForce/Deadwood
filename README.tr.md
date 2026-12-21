@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/ghost.png" width="160" height="160" alt="Deadwood logosu" />
+  <img src="docs/assets/deadwood.png" width="160" height="160" alt="Deadwood logosu" />
 </p>
 
 <h1 align="center">Deadwood</h1>

@@ -25,7 +25,7 @@
     "mcp",
     "dead code"
   ],
-  "icon": "dist/ghost.png",
+  "icon": "dist/deadwood.png",
   "main": "./dist/extension.cjs",
   "extensionKind": [
     "workspace"

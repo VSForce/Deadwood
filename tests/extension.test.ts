@@ -22,7 +22,7 @@ it("ships the user supplied mark and MCP implementation with the editor", () => 
   expect(manifest.contributes.views.deadwood[0].type).toBe("webview");
   expect(manifest.contributes.mcpServerDefinitionProviders[0].id).toBe("deadwood.local");
   expect(
-    readFileSync("apps/vscode/dist/ghost.png").equals(readFileSync("docs/assets/ghost.png")),
+    readFileSync("apps/vscode/dist/deadwood.png").equals(readFileSync("docs/assets/deadwood.png")),
   ).toBe(true);
   expect(
     readFileSync("apps/vscode/dist/deadwood-mcp.cjs").equals(

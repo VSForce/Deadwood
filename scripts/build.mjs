@@ -25,7 +25,7 @@ async function bundle(source, outfile) {
 
 await bundle("apps/mcp/src/index.ts", mcp);
 copyFileSync(mcp, join(output, "deadwood-mcp.cjs"));
-copyFileSync("docs/assets/ghost.png", join(output, "ghost.png"));
+copyFileSync("docs/assets/deadwood.png", join(output, "deadwood.png"));
 copyFileSync("LICENSE", "apps/vscode/LICENSE");
 await bundle("apps/vscode/src/extension.ts", join(output, "extension.cjs"));
 await bundle("apps/vscode/src/worker.ts", join(output, "worker.cjs"));
