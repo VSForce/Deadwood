@@ -51,7 +51,7 @@ flowchart LR
 | [start.ts:3](tests/fixtures/mixed/src/start.ts#L3) | `unused-declaration` | The local variable `spare` has no resolved references. |
 | [start.ts:4](tests/fixtures/mixed/src/start.ts#L4) | `unused-declaration` | Nothing outside the function references `abandoned`. |
 
-**What if a separate job runs `legacy.js`?** Add `src/legacy.js` to the **Ghostcode › Entry Points** setting (`deadwood.entryPoints`) and rescan. The file is now reachable. The three unused bindings still need review.
+**What if a separate job runs `legacy.js`?** Add `src/legacy.js` to the **Deadwood › Entry Points** setting (`deadwood.entryPoints`) and rescan. The file is now reachable. The three unused bindings still need review.
 
 Compare the [full example report](docs/examples/mixed.json) with the [clean fixture](tests/fixtures/clean), which has no findings and exercises JSX, type-only references, side effects and re-exports.
 
