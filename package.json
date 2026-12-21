@@ -1,0 +1,25 @@
+{
+  "name": "ghostcode-workspace",
+  "description": "Local static analysis for unused imports, declarations and unreachable files in JavaScript and TypeScript.",
+  "license": "MIT",
+  "repository": "github:VSForce/GhostCode",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.18.0",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -p tsconfig.check.json --noEmit",
+    "lint": "biome check packages/core/src apps/cli/src tests vitest.config.ts",
+    "test": "pnpm run build && vitest run",
+    "verify": "pnpm run typecheck && pnpm run lint && pnpm run test",
+    "ghostcode": "node apps/cli/dist/index.js"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.11",
+    "@ghostcode/core": "workspace:*",
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3",
+    "vitest": "4.0.18"
+  }
+}

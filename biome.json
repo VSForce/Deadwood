@@ -1,0 +1,6 @@
+{
+  "files": { "includes": ["**", "!!tests/fixtures"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "javascript": { "formatter": { "quoteStyle": "double" } },
+  "linter": { "rules": { "recommended": true } }
+}

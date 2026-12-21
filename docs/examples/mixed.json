@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "0.1.0",
+  "filesScanned": 5,
+  "entryPoints": [
+    "src/start.ts"
+  ],
+  "coverage": "complete",
+  "diagnostics": [],
+  "findings": [
+    {
+      "id": "orphan-file-1b465f1bae5f6c55",
+      "fingerprint": "1b465f1bae5f6c55d55da10ce65df7944fcac61e71b67fa36cf867154f84ab13",
+      "ruleId": "orphan-file",
+      "ruleVersion": 1,
+      "path": "src/legacy.js",
+      "subject": "src/legacy.js",
+      "range": {
+        "start": {
+          "line": 1,
+          "column": 1
+        },
+        "end": {
+          "line": 1,
+          "column": 1
+        }
+      },
+      "suppressed": false,
+      "category": "orphan-files",
+      "title": "Potential orphan file: src/legacy.js",
+      "explanation": "No resolved dependency path from a recognized entry point reaches this file.",
+      "severity": "info",
+      "confidence": "medium",
+      "evidence": [
+        "Unreachable from all 1 roots listed in entryPoints.",
+        "Resolved inbound edges: 0."
+      ],
+      "limitations": [
+        "External consumers, framework discovery and unrecognized loaders can introduce other entry points."
+      ],
+      "suggestedAction": "Review the entry points and confirm whether this file is loaded externally."
+    },
+    {
+      "id": "unused-import-764d46a27d267d47",
+      "fingerprint": "764d46a27d267d473351de0ad57df688ee983aa716ebac8e17ac57408a6bf5ff",
+      "ruleId": "unused-import",
+      "ruleVersion": 1,
+      "path": "src/start.ts",
+      "subject": "stale",
+      "range": {
+        "start": {
+          "line": 1,
+          "column": 32
+        },
+        "end": {
+          "line": 1,
+          "column": 37
+        }
+      },
+      "suppressed": false,
+      "category": "dead-code",
+      "title": "Possibly unused import: stale",
+      "explanation": "No reference from outside this binding was resolved in the scanned sources.",
+      "severity": "warning",
+      "confidence": "high",
+      "evidence": [
+        "Top-level import binding.",
+        "0 resolved references from other bindings or module code.",
+        "No public export detected."
+      ],
+      "limitations": [
+        "Runtime reflection and implicit framework use may not be visible."
+      ],
+      "suggestedAction": "Review the binding and preserve any required module side effects."
+    },
+    {
+      "id": "unused-declaration-456571068b3df594",
+      "fingerprint": "456571068b3df594556228b9f1d7824bfe0be18c9049b40f3a02a653d1430ffd",
+      "ruleId": "unused-declaration",
+      "ruleVersion": 1,
+      "path": "src/start.ts",
+      "subject": "spare",
+      "range": {
+        "start": {
+          "line": 3,
+          "column": 7
+        },
+        "end": {
+          "line": 3,
+          "column": 12
+        }
+      },
+      "suppressed": false,
+      "category": "dead-code",
+      "title": "Possibly unused declaration: spare",
+      "explanation": "No reference from outside this binding was resolved in the scanned sources.",
+      "severity": "warning",
+      "confidence": "high",
+      "evidence": [
+        "Top-level variable binding.",
+        "0 resolved references from other bindings or module code.",
+        "No public export detected."
+      ],
+      "limitations": [
+        "Runtime reflection and implicit framework use may not be visible."
+      ],
+      "suggestedAction": "Review runtime consumers and initialization side effects before changing the declaration."
+    },
+    {
+      "id": "unused-declaration-b741116b12104cf2",
+      "fingerprint": "b741116b12104cf22f38a160b7897002bc572130b4d4c0d9dd147817188222bb",
+      "ruleId": "unused-declaration",
+      "ruleVersion": 1,
+      "path": "src/start.ts",
+      "subject": "abandoned",
+      "range": {
+        "start": {
+          "line": 4,
+          "column": 10
+        },
+        "end": {
+          "line": 4,
+          "column": 19
+        }
+      },
+      "suppressed": false,
+      "category": "dead-code",
+      "title": "Possibly unused declaration: abandoned",
+      "explanation": "No reference from outside this binding was resolved in the scanned sources.",
+      "severity": "warning",
+      "confidence": "high",
+      "evidence": [
+        "Top-level function binding.",
+        "0 resolved references from other bindings or module code.",
+        "No public export detected."
+      ],
+      "limitations": [
+        "Runtime reflection and implicit framework use may not be visible."
+      ],
+      "suggestedAction": "Review runtime consumers and initialization side effects before changing the declaration."
+    }
+  ]
+}
