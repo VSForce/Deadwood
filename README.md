@@ -6,7 +6,8 @@
 
 <p align="center">
   <strong>Find code left behind after a refactor.</strong><br/>
-  JavaScript &amp; TypeScript · VS Code extension · Local MCP
+  JavaScript &amp; TypeScript · VS Code extension · Local MCP<br/><br/>
+  <strong><a href="https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood">Install from the VS Code Marketplace</a></strong>
 </p>
 
 <p align="center">
@@ -24,7 +25,7 @@ Both use the same read-only analyzer. Scans run on your machine without an API k
 
 ## Quick start
 
-1. Obtain a Deadwood VSIX or [build it from this repository](#develop-and-contribute). In VS Code Desktop 1.105 or later, choose **Extensions → … → Install from VSIX…** and select the file.
+1. Open [Deadwood on the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood) and select **Install**. You can also search for `@id:k1yr5.deadwood` in the **Extensions** view in VS Code Desktop 1.105 or later.
 2. Open a trusted local project folder. Save any edits and select the Deadwood skull icon in the Activity Bar.
 3. Choose **Scan workspace**. Filter by name, rule or path. Select a finding to open the code, or expand its confidence label to review the evidence and limitations.
 
@@ -89,7 +90,7 @@ Local analysis uses **zero model tokens**. A client may send tool results, inclu
 
 ## Develop and contribute
 
-Use Node.js 22.13+ and pnpm 11.18.0 to build from source. The commands below produce local files. No package registry or Marketplace publication is needed to use them.
+Use Node.js 22.13+ and pnpm 11.18.0 to build from source.
 
 ```sh
 git clone https://github.com/VSForce/Deadwood.git
@@ -99,7 +100,7 @@ pnpm run verify
 pnpm run package:vsix
 ```
 
-- `dist/deadwood.vsix` contains the editor extension, analyzer and local MCP runtime.
+- `dist/deadwood.vsix` contains the editor extension, analyzer and local MCP runtime. To install your local build, choose **Extensions → … → Install from VSIX…** and select the file.
 - `apps/mcp/dist/deadwood-mcp.cjs` runs independently with Node.js. Keep `THIRD-PARTY-NOTICES.txt` and the MIT license with it.
 - `verify` checks types, lint, builds and tests. Tests need permission to create a temporary directory link. The [VS Code host test](tests/host.cjs) runs separately.
 

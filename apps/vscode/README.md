@@ -32,4 +32,4 @@ The analyzer uses saved files and never executes project code or edits files. It
 
 When coverage is partial, the scanner pauses the unreachable-file check. Dynamic imports, external consumers and framework conventions may conceal real uses. Inspect initialization effects and run tests before removing code.
 
-[Source](https://github.com/VSForce/Deadwood) · [Report an issue](https://github.com/VSForce/Deadwood/issues) · [MIT license](https://github.com/VSForce/Deadwood/blob/main/LICENSE)
+[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood) · [Source](https://github.com/VSForce/Deadwood) · [Report an issue](https://github.com/VSForce/Deadwood/issues) · [MIT license](https://github.com/VSForce/Deadwood/blob/main/LICENSE)

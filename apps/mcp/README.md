@@ -4,7 +4,7 @@ Use a coding assistant to check saved JS/TS files and review one finding at a ti
 
 ## With VS Code
 
-Open a trusted local folder with the Deadwood extension installed. The extension offers a definition named **Deadwood · folder-name**. Use the MCP controls in VS Code to start it. Set `deadwood.enableMcp` to `false` to turn off discovery. The extension bundles the analyzer and the MCP process together.
+[Install Deadwood from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood) and open a trusted local folder. The extension offers a definition named **Deadwood · folder-name**. Use the MCP controls in VS Code to start it. Set `deadwood.enableMcp` to `false` to turn off discovery. The extension bundles the analyzer and the MCP process together.
 
 For a separate client, **Copy MCP config** in the sidebar copies the current project's settings to your clipboard. Paste the definition into your client's configuration. The copied path points inside the installed extension and may change after an update. Use the independent setup below for a stable location.
 

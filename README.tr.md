@@ -6,7 +6,8 @@
 
 <p align="center">
   <strong>Kod değişikliklerinden sonra geride kalan parçaları bul.</strong><br/>
-  JavaScript ve TypeScript · VS Code eklentisi · Yerel MCP
+  JavaScript ve TypeScript · VS Code eklentisi · Yerel MCP<br/><br/>
+  <strong><a href="https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood">VS Code Marketplace’ten yükle</a></strong>
 </p>
 
 <p align="center">
@@ -24,7 +25,7 @@ Eski modülü hâlâ çağıran bir yer var mı? Deadwood importları ve sembol 
 
 ## Hızlı başlangıç
 
-1. Deadwood VSIX dosyasını edinin veya [kaynaktan oluşturun](#geliştirme). VS Code masaüstünde (1.105 veya üzeri) **Extensions → … → Install from VSIX…** yoluyla dosyayı seçin.
+1. [Deadwood’un Marketplace sayfasını](https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood) açıp **Install** düğmesine tıklayın. VS Code masaüstünde (1.105 veya üzeri) **Extensions** bölümünde `@id:k1yr5.deadwood` aramasıyla da eklentiyi bulabilirsiniz.
 2. Güvendiğiniz yerel proje klasörünü açın. Değişikliklerinizi kaydedin ve soldaki Deadwood kafatası simgesine tıklayın.
 3. **Scan workspace** ile klasörü tarayın. Ada, kurala veya yola göre filtreleyin. Bulguya tıklayarak ilgili satıra gidin. Güven düzeyini genişleterek kanıtları ve sınırlamaları inceleyin.
 
@@ -86,7 +87,7 @@ pnpm run verify
 pnpm run package:vsix
 ```
 
-- `dist/deadwood.vsix` eklentiyi, analiz motorunu ve yerel MCP bileşenini içerir.
+- `dist/deadwood.vsix` eklentiyi, analiz motorunu ve yerel MCP bileşenini içerir. Kendi derlediğiniz sürümü yüklemek için **Extensions → … → Install from VSIX…** yoluyla bu dosyayı seçin.
 - `apps/mcp/dist/deadwood-mcp.cjs` bağımsız MCP dosyasıdır. Dağıtırken `THIRD-PARTY-NOTICES.txt` ve MIT lisansını yanında tutun.
 - `verify` tipleri ve biçimi denetler, projeyi derler ve testleri çalıştırır. Testler için geçici dizin bağlantısı oluşturma izni gerekir. [VS Code testi](tests/host.cjs) ayrıca çalıştırılır.
 

@@ -33,7 +33,7 @@ Windows üzerinde Node.js 24.18.0, pnpm 11.18.0, TypeScript 5.9.3 ve VS Code 1.1
 | `pnpm run package:vsix` | Logo, analiz motoru ve yerel MCP bileşeni aynı VSIX içine paketlendi. |
 | [VS Code testi](../tests/host.cjs) | Ayrı profilde kurulan eklenti 4 proje ve 3 dosya bulgusu döndürdü. İlk satırın 32. sütununa geçiş, temizleme ve iptal doğrulandı. Eklentinin sunduğu MCP tanımıyla başlatılan işlem aynı 4 adayı döndürdü. |
 
-VS Code testi `verify` dışında çalıştırıldı. Oturum açılmış bir yapay zekâ hizmetiyle sohbet, Marketplace yayını, en düşük desteklenen editör sürümü ve diğer işletim sistemleri doğrulanmadı. Büyük bağımsız depolarda doğruluk, hız veya token tasarrufu ölçülmedi.
+Deadwood [Visual Studio Marketplace’te](https://marketplace.visualstudio.com/items?itemName=k1yr5.deadwood) `k1yr5.deadwood` kimliğiyle yayımlandı. VS Code testi `verify` dışında, yerelde derlenen VSIX ile çalıştırıldı. Marketplace üzerinden kurulum, oturum açılmış bir yapay zekâ hizmetiyle sohbet, en düşük desteklenen editör sürümü ve diğer işletim sistemleri doğrulanmadı. Büyük bağımsız depolarda doğruluk, hız veya token tasarrufu ölçülmedi.
 
 ## Bilinen sınırlar
 
