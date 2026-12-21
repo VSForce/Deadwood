@@ -1,6 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { analyzeProject, scan } from "@ghostcode/core";
+import { analyzeProject, scan } from "@deadwood/core";
 import { describe, expect, it } from "vitest";
 import { project } from "./project.js";
 

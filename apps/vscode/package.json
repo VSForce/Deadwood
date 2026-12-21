@@ -1,15 +1,15 @@
 {
-  "name": "ghostcode",
+  "name": "deadwood",
   "type": "module",
-  "displayName": "GhostCode",
+  "displayName": "Deadwood",
   "description": "Find unused JS/TS code with local scans, editor diagnostics, evidence and a read-only MCP server.",
   "version": "0.1.0",
-  "publisher": "VSForce",
+  "publisher": "k1yr5",
   "license": "MIT",
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://github.com/VSForce/GhostCode.git"
+    "url": "https://github.com/VSForce/Deadwood.git"
   },
   "engines": {
     "vscode": "^1.105.0"
@@ -45,16 +45,16 @@
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "ghostcode",
-          "title": "GhostCode",
+          "id": "deadwood",
+          "title": "Deadwood",
           "icon": "media/ghost.svg"
         }
       ]
     },
     "views": {
-      "ghostcode": [
+      "deadwood": [
         {
-          "id": "ghostcode.findings",
+          "id": "deadwood.findings",
           "name": "Workspace",
           "type": "webview"
         }
@@ -62,77 +62,77 @@
     },
     "commands": [
       {
-        "command": "ghostcode.scan",
+        "command": "deadwood.scan",
         "title": "Scan Workspace",
-        "category": "GhostCode",
+        "category": "Deadwood",
         "icon": "$(search)"
       },
       {
-        "command": "ghostcode.currentFile",
+        "command": "deadwood.currentFile",
         "title": "Scan Current File",
-        "category": "GhostCode",
+        "category": "Deadwood",
         "icon": "$(file-code)"
       },
       {
-        "command": "ghostcode.cancel",
+        "command": "deadwood.cancel",
         "title": "Cancel Scan",
-        "category": "GhostCode",
+        "category": "Deadwood",
         "icon": "$(debug-stop)"
       },
       {
-        "command": "ghostcode.clear",
+        "command": "deadwood.clear",
         "title": "Clear Findings",
-        "category": "GhostCode",
+        "category": "Deadwood",
         "icon": "$(clear-all)"
       },
       {
-        "command": "ghostcode.copyMcp",
+        "command": "deadwood.copyMcp",
         "title": "Copy MCP Configuration",
-        "category": "GhostCode",
+        "category": "Deadwood",
         "icon": "$(copy)"
       }
     ],
     "menus": {
       "view/title": [
         {
-          "command": "ghostcode.scan",
-          "when": "view == ghostcode.findings && !ghostcode.busy",
+          "command": "deadwood.scan",
+          "when": "view == deadwood.findings && !deadwood.busy",
           "group": "navigation@1"
         },
         {
-          "command": "ghostcode.cancel",
-          "when": "view == ghostcode.findings && ghostcode.busy",
+          "command": "deadwood.cancel",
+          "when": "view == deadwood.findings && deadwood.busy",
           "group": "navigation@1"
         },
         {
-          "command": "ghostcode.currentFile",
-          "when": "view == ghostcode.findings"
+          "command": "deadwood.currentFile",
+          "when": "view == deadwood.findings"
         },
         {
-          "command": "ghostcode.clear",
-          "when": "view == ghostcode.findings"
+          "command": "deadwood.clear",
+          "when": "view == deadwood.findings"
         },
         {
-          "command": "ghostcode.copyMcp",
-          "when": "view == ghostcode.findings"
+          "command": "deadwood.copyMcp",
+          "when": "view == deadwood.findings"
         }
       ]
     },
     "mcpServerDefinitionProviders": [
       {
-        "id": "ghostcode.local",
-        "label": "GhostCode"
+        "id": "deadwood.local",
+        "label": "Deadwood"
       }
     ],
     "configuration": {
-      "title": "GhostCode",
+      "title": "Deadwood",
       "properties": {
-        "ghostcode.scanOnSave": {
+        "deadwood.scanOnSave": {
           "type": "boolean",
           "default": false,
           "description": "Rescan the saved file’s workspace folder after a short delay."
         },
-        "ghostcode.entryPoints": {
+        "deadwood.entryPoints": {
           "type": "array",
           "items": {
             "type": "string"
@@ -141,7 +141,7 @@
           "scope": "resource",
           "description": "Additional entry files relative to the workspace folder."
         },
-        "ghostcode.exclude": {
+        "deadwood.exclude": {
           "type": "array",
           "items": {
             "type": "string"
@@ -150,17 +150,17 @@
           "scope": "resource",
           "description": "Additional gitignore-style exclusion patterns."
         },
-        "ghostcode.enableMcp": {
+        "deadwood.enableMcp": {
           "type": "boolean",
           "default": true,
           "scope": "window",
-          "description": "Offer one read-only GhostCode MCP server per local workspace folder. The client controls startup."
+          "description": "Offer one read-only Deadwood MCP server per local workspace folder. The client controls startup."
         }
       }
     }
   },
   "dependencies": {
-    "@ghostcode/core": "workspace:*"
+    "@deadwood/core": "workspace:*"
   },
   "devDependencies": {
     "@types/vscode": "1.105.0"

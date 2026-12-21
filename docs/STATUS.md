@@ -16,8 +16,8 @@ Bu sürüm Phase 0 ve Phase 1 için çalışan ilk JS/TS tarama akışını içe
 
 ## VS Code ve yerel MCP
 
-- [VS Code eklentisi](../apps/vscode/README.md) kayıtlı dosyaları ayrı bir iş parçacığında tarar. Yan panelde gruplama, arama, kanıtlar, konuma gitme ve iptal bulunur. Dosya görünümü de klasörü tarar. `ghostcode.scanOnSave` açıldığında kayıt sonrası tam tarama yapılır.
-- [MCP bileşeni](../apps/mcp/README.md) istemcinin başlattığı yerel bir işlemdir. `ghostcode_scan` özet ve sayfalı sonuçlar, `ghostcode_explain` tek bir adayın kanıtlarını verir. Her istek başlangıçta seçilen klasörü yeniden tarar.
+- [VS Code eklentisi](../apps/vscode/README.md) kayıtlı dosyaları ayrı bir iş parçacığında tarar. Yan panelde gruplama, arama, kanıtlar, konuma gitme ve iptal bulunur. Dosya görünümü de klasörü tarar. `deadwood.scanOnSave` açıldığında kayıt sonrası tam tarama yapılır.
+- [MCP bileşeni](../apps/mcp/README.md) istemcinin başlattığı yerel bir işlemdir. `deadwood_scan` özet ve sayfalı sonuçlar, `deadwood_explain` tek bir adayın kanıtlarını verir. Her istek başlangıçta seçilen klasörü yeniden tarar.
 - Eklentinin taraması güvenilen yerel klasörlerle sınırlıdır. Harici MCP istemcilerinde kullanıcı tarama klasörünü kendisi seçer. Bağlı istemci bulguları kendi modeline iletebilir.
 
 ## Doğrulama

@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.base.json",
-  "compilerOptions": { "paths": { "@ghostcode/core": ["./packages/core/src/index.ts"] } },
+  "compilerOptions": { "paths": { "@deadwood/core": ["./packages/core/src/index.ts"] } },
   "include": ["packages/*/src/**/*.ts", "apps/*/src/**/*.ts", "tests/*.ts", "vitest.config.ts"]
 }

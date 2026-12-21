@@ -13,13 +13,13 @@ export function activate(context: vscode.ExtensionContext) {
   const { window, workspace, commands } = vscode;
   const state: PanelState = { busy: false, workspace: "", notice: "" };
   const panel = new Panel(context.extensionUri, () => state);
-  const diagnostics = vscode.languages.createDiagnosticCollection("ghostcode");
+  const diagnostics = vscode.languages.createDiagnosticCollection("deadwood");
   const changed = new vscode.EventEmitter<void>();
   let selected: vscode.WorkspaceFolder | undefined;
   let job: ReturnType<typeof startScan> | undefined;
   let debounce: NodeJS.Timeout | undefined;
   const command = (id: string, handler: (...args: unknown[]) => unknown) =>
-    commands.registerCommand(`ghostcode.${id}`, handler);
+    commands.registerCommand(`deadwood.${id}`, handler);
   const folderFor = (uri?: vscode.Uri) => uri && workspace.getWorkspaceFolder(uri);
   const active = () => folderFor(window.activeTextEditor?.document.uri);
   async function choose() {
@@ -33,7 +33,7 @@ export function activate(context: vscode.ExtensionContext) {
 
   function refresh() {
     state.busy = !!job;
-    void commands.executeCommand("setContext", "ghostcode.busy", state.busy);
+    void commands.executeCommand("setContext", "deadwood.busy", state.busy);
     panel.update();
   }
   function cancel() {
@@ -92,7 +92,7 @@ export function activate(context: vscode.ExtensionContext) {
     } catch (error) {
       if (running === job) {
         state.notice = error instanceof Error ? error.message : "Could not scan the workspace.";
-        void window.showErrorMessage(`GhostCode · ${state.notice}`);
+        void window.showErrorMessage(`Deadwood · ${state.notice}`);
       }
       return undefined;
     } finally {
@@ -104,10 +104,10 @@ export function activate(context: vscode.ExtensionContext) {
   }
 
   function servers() {
-    if (!workspace.getConfiguration("ghostcode").get("enableMcp", true)) return [];
+    if (!workspace.getConfiguration("deadwood").get("enableMcp", true)) return [];
     return localFolders().map((folder) => {
       const definition = new vscode.McpStdioServerDefinition(
-        `GhostCode · ${folder.name}`,
+        `Deadwood · ${folder.name}`,
         process.execPath,
         serverArgs(context, folder),
         { ELECTRON_RUN_AS_NODE: "1" },
@@ -120,7 +120,7 @@ export function activate(context: vscode.ExtensionContext) {
   context.subscriptions.push(
     diagnostics,
     changed,
-    window.registerWebviewViewProvider("ghostcode.findings", panel),
+    window.registerWebviewViewProvider("deadwood.findings", panel),
     command("scan", () => run()),
     command("currentFile", () => run(true)),
     command("cancel", cancel),
@@ -134,11 +134,11 @@ export function activate(context: vscode.ExtensionContext) {
       const folder = await choose();
       if (!folder) return;
       const config = {
-        mcpServers: { ghostcode: { command: "node", args: serverArgs(context, folder) } },
+        mcpServers: { deadwood: { command: "node", args: serverArgs(context, folder) } },
       };
       await vscode.env.clipboard.writeText(JSON.stringify(config, null, 2));
       void window.showInformationMessage(
-        "GhostCode MCP config copied. External clients need Node.js 22.13+.",
+        "Deadwood MCP config copied. External clients need Node.js 22.13+.",
       );
     }),
     workspace.onDidChangeWorkspaceFolders(() => {
@@ -146,7 +146,7 @@ export function activate(context: vscode.ExtensionContext) {
       changed.fire();
     }),
     workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration("ghostcode")) {
+      if (e.affectsConfiguration("deadwood")) {
         clear();
         changed.fire();
       }
@@ -154,7 +154,7 @@ export function activate(context: vscode.ExtensionContext) {
     workspace.onDidSaveTextDocument((doc) => {
       const folder = folderFor(doc.uri);
       if (!folder || doc.uri.scheme !== "file" || !/\.[cm]?[jt]sx?$/.test(doc.fileName)) return;
-      if (workspace.getConfiguration("ghostcode", doc.uri).get("scanOnSave", false)) {
+      if (workspace.getConfiguration("deadwood", doc.uri).get("scanOnSave", false)) {
         clearTimeout(debounce);
         debounce = setTimeout(() => void run(false, folder), 650);
       } else if (selected === folder && state.report) {
@@ -170,7 +170,7 @@ export function activate(context: vscode.ExtensionContext) {
   );
   if (vscode.lm?.registerMcpServerDefinitionProvider) {
     context.subscriptions.push(
-      vscode.lm.registerMcpServerDefinitionProvider("ghostcode.local", {
+      vscode.lm.registerMcpServerDefinitionProvider("deadwood.local", {
         onDidChangeMcpServerDefinitions: changed.event,
         provideMcpServerDefinitions: servers,
       }),

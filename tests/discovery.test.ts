@@ -1,6 +1,6 @@
 import { symlinkSync } from "node:fs";
 import { join } from "node:path";
-import { scan } from "@ghostcode/core";
+import { scan } from "@deadwood/core";
 import { expect, it } from "vitest";
 import { project } from "./project.js";
 

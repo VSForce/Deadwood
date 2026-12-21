@@ -4,7 +4,7 @@ import ignore, { type Ignore } from "ignore";
 import type { Diagnostic, ScanOptions } from "./types.js";
 
 const SKIP =
-  /^(?:\.git|\.hg|\.svn|node_modules|vendor|coverage|dist|build|out|generated|__generated__|\.next|\.cache|\.turbo|\.pnpm-store|\.yarn|\.nuxt|\.venv|\.ghostcode|\.ssh|\.aws|\.env(?:\..*)?|secrets?|credentials?)$/i;
+  /^(?:\.git|\.hg|\.svn|node_modules|vendor|coverage|dist|build|out|generated|__generated__|\.next|\.cache|\.turbo|\.pnpm-store|\.yarn|\.nuxt|\.venv|\.deadwood|\.ssh|\.aws|\.env(?:\..*)?|secrets?|credentials?)$/i;
 const SOURCE = /\.(?:[cm]?[jt]s|[jt]sx)$/;
 const SKIP_SOURCE =
   /(?:^|\.)(?:min|generated|bundle|d)\.[cm]?[jt]sx?$|^(?:secrets?|credentials?|private[-_]?key|service[-_]?account)(?:\.|$)/i;

@@ -3,13 +3,13 @@ const fs = require("node:fs");
 const vscode = require("vscode");
 
 exports.run = async () => {
-  const extension = vscode.extensions.getExtension("VSForce.ghostcode");
+  const extension = vscode.extensions.getExtension("VSForce.deadwood");
   assert.ok(extension);
   const api = await extension.activate();
   const root = vscode.workspace.workspaceFolders[0].uri;
   const start = vscode.Uri.joinPath(root, "src", "start.ts");
-  await vscode.commands.executeCommand("ghostcode.findings.focus");
-  const report = await vscode.commands.executeCommand("ghostcode.scan");
+  await vscode.commands.executeCommand("deadwood.findings.focus");
+  const report = await vscode.commands.executeCommand("deadwood.scan");
   assert.ok(
     report,
     JSON.stringify({
@@ -21,13 +21,13 @@ exports.run = async () => {
   );
   assert.equal(report.findings.length, 4);
   const diagnostics = () =>
-    vscode.languages.getDiagnostics(start).filter((d) => d.source === "GhostCode");
+    vscode.languages.getDiagnostics(start).filter((d) => d.source === "Deadwood");
   assert.equal(diagnostics().length, 3);
   assert.equal(diagnostics()[0].range.start.character, 31);
-  await vscode.commands.executeCommand("ghostcode.openFinding", report.findings[1].id);
+  await vscode.commands.executeCommand("deadwood.openFinding", report.findings[1].id);
   assert.equal(vscode.window.activeTextEditor.document.uri.toString(), start.toString());
   assert.equal(vscode.window.activeTextEditor.selection.start.character, 31);
-  const file = await vscode.commands.executeCommand("ghostcode.currentFile");
+  const file = await vscode.commands.executeCommand("deadwood.currentFile");
   assert.equal(file.findings.length, 3);
   const definitions = api.servers();
   assert.equal(definitions.length, 1);
@@ -35,26 +35,26 @@ exports.run = async () => {
   assert.ok(fs.existsSync(definitions[0].args[0]));
   const { Client } = require("@modelcontextprotocol/client");
   const { StdioClientTransport } = require("@modelcontextprotocol/client/stdio");
-  const client = new Client({ name: "ghostcode-host", version: "1.0.0" });
+  const client = new Client({ name: "deadwood-host", version: "1.0.0" });
   const { command, args, env, cwd } = definitions[0];
   try {
     await client.connect(new StdioClientTransport({ command, args, env, cwd: cwd.fsPath }));
     await client.listTools();
-    const data = await client.callTool({ name: "ghostcode_scan", arguments: { limit: 0 } });
+    const data = await client.callTool({ name: "deadwood_scan", arguments: { limit: 0 } });
     assert.equal(data.structuredContent.total, 4);
   } finally {
     await client.close();
   }
-  await vscode.commands.executeCommand("ghostcode.clear");
+  await vscode.commands.executeCommand("deadwood.clear");
   assert.equal(diagnostics().length, 0);
-  const running = vscode.commands.executeCommand("ghostcode.scan");
-  await vscode.commands.executeCommand("ghostcode.cancel");
+  const running = vscode.commands.executeCommand("deadwood.scan");
+  await vscode.commands.executeCommand("deadwood.cancel");
   assert.equal(await running, undefined);
   assert.equal(diagnostics().length, 0);
-  console.log("GhostCode extension host checks passed");
-  if (process.env.GHOSTCODE_TEST_RESULT)
+  console.log("Deadwood extension host checks passed");
+  if (process.env.DEADWOOD_TEST_RESULT)
     fs.writeFileSync(
-      process.env.GHOSTCODE_TEST_RESULT,
+      process.env.DEADWOOD_TEST_RESULT,
       JSON.stringify({
         workspace: report.findings.length,
         file: file.findings.length,

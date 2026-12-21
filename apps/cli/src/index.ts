@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-import { type Report, scan, VERSION } from "@ghostcode/core";
+import { type Report, scan, VERSION } from "@deadwood/core";
 
-const usage = `Usage: ghostcode scan [path] [--format text|json] [--entry file] [--include pattern] [--exclude pattern]
-       ghostcode --version | --help
+const usage = `Usage: deadwood scan [path] [--format text|json] [--entry file] [--include pattern] [--exclude pattern]
+       deadwood --version | --help
 
 Scan a local JS/TS directory. Entry paths are root-relative and additive.
 Repeat --entry, --include or --exclude to supply multiple values.
@@ -52,7 +52,7 @@ function printable(value: string) {
 
 function textReport(report: Report) {
   const lines = [
-    `GhostCode · ${report.filesScanned} files · ${report.findings.length} candidates · ${report.coverage} coverage`,
+    `Deadwood · ${report.filesScanned} files · ${report.findings.length} candidates · ${report.coverage} coverage`,
     `Entry points: ${report.entryPoints.join(", ") || "none"}`,
   ];
   for (const d of report.diagnostics) {

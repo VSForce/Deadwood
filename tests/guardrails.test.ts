@@ -1,4 +1,4 @@
-import { analyzeProject, scan } from "@ghostcode/core";
+import { analyzeProject, scan } from "@deadwood/core";
 import { expect, it } from "vitest";
 import { project } from "./project.js";
 

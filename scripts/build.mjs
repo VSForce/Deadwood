@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { build } from "esbuild";
 
 const output = "apps/vscode/dist";
-const mcp = "apps/mcp/dist/ghostcode-mcp.cjs";
+const mcp = "apps/mcp/dist/deadwood-mcp.cjs";
 mkdirSync("dist", { recursive: true });
 mkdirSync(output, { recursive: true });
 const inputs = new Set();
@@ -24,7 +24,7 @@ async function bundle(source, outfile) {
 }
 
 await bundle("apps/mcp/src/index.ts", mcp);
-copyFileSync(mcp, join(output, "ghostcode-mcp.cjs"));
+copyFileSync(mcp, join(output, "deadwood-mcp.cjs"));
 copyFileSync("docs/assets/ghost.png", join(output, "ghost.png"));
 copyFileSync("LICENSE", "apps/vscode/LICENSE");
 await bundle("apps/vscode/src/extension.ts", join(output, "extension.cjs"));

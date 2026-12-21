@@ -1,15 +1,15 @@
 {
-  "name": "ghostcode-workspace",
+  "name": "deadwood-workspace",
   "description": "Local static analysis for unused imports, declarations and unreachable files in JavaScript and TypeScript.",
   "license": "MIT",
-  "repository": "github:VSForce/GhostCode",
+  "repository": "github:VSForce/Deadwood",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.18.0",
   "engines": { "node": ">=22.13" },
   "scripts": {
     "build": "tsc -b && node scripts/build.mjs",
-    "package:vsix": "pnpm run build && cd apps/vscode && vsce package --no-dependencies --out ../../dist/ghostcode.vsix",
+    "package:vsix": "pnpm run build && cd apps/vscode && vsce package --no-dependencies --out ../../dist/deadwood.vsix",
     "typecheck": "tsc -p tsconfig.check.json --noEmit",
     "lint": "biome check packages/core/src apps/cli/src apps/vscode/src apps/vscode/media/panel.js apps/mcp/src scripts tests vitest.config.ts",
     "test": "pnpm run build && vitest run",
@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.3.11",
-    "@ghostcode/core": "workspace:*",
+    "@deadwood/core": "workspace:*",
     "@modelcontextprotocol/client": "2.6.0",
     "@types/node": "24.10.1",
     "@vscode/vsce": "4.1.1",

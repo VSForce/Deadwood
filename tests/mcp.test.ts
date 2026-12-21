@@ -6,7 +6,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { afterEach, expect, it } from "vitest";
 import { project } from "./project.js";
 
-const serverPath = resolve("apps/mcp/dist/ghostcode-mcp.cjs");
+const serverPath = resolve("apps/mcp/dist/deadwood-mcp.cjs");
 const mixed = "tests/fixtures/mixed";
 const clients = new Set<Client>();
 afterEach(async () => {
@@ -15,7 +15,7 @@ afterEach(async () => {
 });
 
 async function connect(root: string, ...options: string[]) {
-  const client = new Client({ name: "ghostcode-integration", version: "1.0.0" });
+  const client = new Client({ name: "deadwood-integration", version: "1.0.0" });
   clients.add(client);
   const errors: Error[] = [];
   client.onerror = (error) => errors.push(error);
@@ -37,12 +37,12 @@ it("requires an explicit MCP root and never prints a user interface to stdout", 
 
 it("negotiates stdio, validates tool schemas and returns evidence on demand", async () => {
   const { tools, call, errors } = await connect(mixed);
-  expect(tools.map((t) => t.name).sort()).toEqual(["ghostcode_explain", "ghostcode_scan"]);
+  expect(tools.map((t) => t.name).sort()).toEqual(["deadwood_explain", "deadwood_scan"]);
   for (const tool of tools) {
     expect(tool.annotations?.readOnlyHint).toBe(true);
     expect(tool.outputSchema?.type).toBe("object");
   }
-  const page = await call("ghostcode_scan", { limit: 1 });
+  const page = await call("deadwood_scan", { limit: 1 });
   expect(page.structuredContent).toMatchObject({
     filesScanned: 5,
     coverage: "complete",
@@ -54,12 +54,12 @@ it("negotiates stdio, validates tool schemas and returns evidence on demand", as
   });
   expect(JSON.stringify(page)).not.toContain("Scanned code must never run");
   expect(JSON.stringify(page)).not.toContain("suggestedAction");
-  const next = await call("ghostcode_scan", { offset: 1, limit: 1 });
+  const next = await call("deadwood_scan", { offset: 1, limit: 1 });
   expect(next.structuredContent).toMatchObject({
     findings: [{ subject: "stale", line: 1, column: 32 }],
   });
   const rows = (next.structuredContent as { findings: { id: string }[] }).findings;
-  const detail = await call("ghostcode_explain", { id: rows[0]?.id });
+  const detail = await call("deadwood_explain", { id: rows[0]?.id });
   expect(detail.structuredContent).toMatchObject({
     finding: { subject: "stale", evidence: expect.any(Array), limitations: expect.any(Array) },
   });
@@ -68,7 +68,7 @@ it("negotiates stdio, validates tool schemas and returns evidence on demand", as
 
 it("applies host filters and bounds output even for larger projects", async () => {
   const { call } = await connect(mixed, "--entry", "src/legacy.js");
-  const result = await call("ghostcode_scan", { rule: "unused-declaration", limit: 0 });
+  const result = await call("deadwood_scan", { rule: "unused-declaration", limit: 0 });
   expect(result.structuredContent).toMatchObject({
     total: 3,
     matched: 2,
@@ -76,10 +76,10 @@ it("applies host filters and bounds output even for larger projects", async () =
     nextOffset: null,
   });
   for (const args of [{ limit: 500 }, { offset: -1 }, { root: ".." }, { rule: "other" }]) {
-    const invalid = await call("ghostcode_scan", args).catch(() => ({ isError: true }));
+    const invalid = await call("deadwood_scan", args).catch(() => ({ isError: true }));
     expect(invalid.isError).toBe(true);
   }
-  expect((await call("ghostcode_scan")).structuredContent).toMatchObject({
+  expect((await call("deadwood_scan")).structuredContent).toMatchObject({
     filesScanned: 5,
     total: 3,
   });
@@ -88,23 +88,23 @@ it("applies host filters and bounds output even for larger projects", async () =
 it("rescans changed files, reports stale identifiers and preserves partial coverage", async () => {
   const root = project({ "index.ts": "export {}; const old = 1;" });
   const { call } = await connect(root);
-  const result = await call("ghostcode_scan");
+  const result = await call("deadwood_scan");
   const old = (result.structuredContent as { findings: { id: string }[] }).findings[0];
   writeFileSync(join(root, "index.ts"), "import(name);");
-  const changed = await call("ghostcode_scan");
+  const changed = await call("deadwood_scan");
   expect(changed.structuredContent).toMatchObject({
     total: 0,
     coverage: "partial",
     diagnostics: [{ code: "dynamic-import" }],
   });
-  const missing = await call("ghostcode_explain", { id: old?.id });
+  const missing = await call("deadwood_explain", { id: old?.id });
   expect(missing.isError).toBe(true);
   expect(JSON.stringify(missing)).not.toContain(root);
 });
 
 it("keeps the configured project private in errors", async () => {
   const { call } = await connect(mixed, "--entry", "does-not-exist.ts");
-  const bad = await call("ghostcode_scan");
+  const bad = await call("deadwood_scan");
   expect(bad.isError).toBe(true);
   expect(JSON.stringify(bad)).not.toContain("does-not-exist");
 });

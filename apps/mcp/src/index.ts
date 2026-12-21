@@ -1,5 +1,5 @@
 import { realpathSync, statSync } from "node:fs";
-import { type Report, type ScanOptions, scan, VERSION } from "@ghostcode/core";
+import { type Report, type ScanOptions, scan, VERSION } from "@deadwood/core";
 import { McpServer } from "@modelcontextprotocol/server";
 import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import { z } from "zod/v4";
@@ -91,7 +91,7 @@ function launcher(args: string[]) {
 }
 
 function createServer(root: string, options: ScanOptions) {
-  const server = new McpServer({ name: "ghostcode", version: VERSION });
+  const server = new McpServer({ name: "deadwood", version: VERSION });
   function inspect(
     callback: (report: Report) => ReturnType<typeof result> | ReturnType<typeof failure>,
   ) {
@@ -103,7 +103,7 @@ function createServer(root: string, options: ScanOptions) {
     }
   }
   server.registerTool(
-    "ghostcode_scan",
+    "deadwood_scan",
     {
       title: "Scan saved JavaScript and TypeScript files",
       description:
@@ -149,24 +149,24 @@ function createServer(root: string, options: ScanOptions) {
       }),
   );
   server.registerTool(
-    "ghostcode_explain",
+    "deadwood_explain",
     {
       title: "Review one finding",
       description:
-        "Rescan the same workspace and return evidence, limitations and review guidance for an ID from ghostcode_scan.",
+        "Rescan the same workspace and return evidence, limitations and review guidance for an ID from deadwood_scan.",
       annotations,
       inputSchema: z.strictObject({
         id: z
           .string()
           .regex(/^(unused-import|unused-declaration|orphan-file)-[0-9a-f]{16}$/)
-          .describe("Finding id from ghostcode_scan."),
+          .describe("Finding id from deadwood_scan."),
       }),
       outputSchema: explanation,
     },
     ({ id }) =>
       inspect((report) => {
         const f = report.findings.find((item) => item.id === id);
-        if (!f) return failure("Finding no longer present. Run ghostcode_scan again.");
+        if (!f) return failure("Finding no longer present. Run deadwood_scan again.");
         const { explanation: reason, evidence, limitations, suggestedAction } = f;
         return result({
           coverage: report.coverage,
@@ -183,7 +183,7 @@ async function main() {
 }
 main().catch(() => {
   console.error(
-    "GhostCode requires a valid local workspace folder and optional --entry or --exclude settings.",
+    "Deadwood requires a valid local workspace folder and optional --entry or --exclude settings.",
   );
   process.exitCode = 2;
 });

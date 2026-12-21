@@ -1,11 +1,11 @@
 {
-  "name": "@ghostcode/mcp",
+  "name": "@deadwood/mcp",
   "version": "0.1.0",
   "license": "MIT",
   "type": "module",
   "private": true,
   "dependencies": {
-    "@ghostcode/core": "workspace:*",
+    "@deadwood/core": "workspace:*",
     "@modelcontextprotocol/server": "2.6.0",
     "zod": "4.6.7"
   }

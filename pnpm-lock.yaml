@@ -11,7 +11,7 @@ importers:
       '@biomejs/biome':
         specifier: 2.3.11
         version: 2.3.11
-      '@ghostcode/core':
+      '@deadwood/core':
         specifier: workspace:*
         version: link:packages/core
       '@modelcontextprotocol/client':
@@ -35,13 +35,13 @@ importers:
 
   apps/cli:
     dependencies:
-      '@ghostcode/core':
+      '@deadwood/core':
         specifier: workspace:*
         version: link:../../packages/core
 
   apps/mcp:
     dependencies:
-      '@ghostcode/core':
+      '@deadwood/core':
         specifier: workspace:*
         version: link:../../packages/core
       '@modelcontextprotocol/server':
@@ -53,7 +53,7 @@ importers:
 
   apps/vscode:
     dependencies:
-      '@ghostcode/core':
+      '@deadwood/core':
         specifier: workspace:*
         version: link:../../packages/core
     devDependencies:

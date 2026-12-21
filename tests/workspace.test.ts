@@ -1,6 +1,6 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { VERSION } from "@ghostcode/core";
+import { VERSION } from "@deadwood/core";
 import { describe, expect, it } from "vitest";
 
 const cli = "apps/cli/dist/index.js";

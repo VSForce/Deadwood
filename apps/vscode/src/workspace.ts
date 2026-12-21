@@ -1,7 +1,7 @@
 import { realpathSync } from "node:fs";
 import { isAbsolute, relative, sep } from "node:path";
 import { Worker } from "node:worker_threads";
-import type { Finding, Report, ScanOptions } from "@ghostcode/core";
+import type { Finding, Report, ScanOptions } from "@deadwood/core";
 import * as vscode from "vscode";
 
 export function localFolders() {
@@ -10,7 +10,7 @@ export function localFolders() {
 }
 
 export function config(folder: vscode.WorkspaceFolder): ScanOptions {
-  const settings = vscode.workspace.getConfiguration("ghostcode", folder.uri);
+  const settings = vscode.workspace.getConfiguration("deadwood", folder.uri);
   const strings = (key: string) => {
     const items = settings.get<unknown>(key);
     return Array.isArray(items)
@@ -23,7 +23,7 @@ export function config(folder: vscode.WorkspaceFolder): ScanOptions {
 export function serverArgs(context: vscode.ExtensionContext, folder: vscode.WorkspaceFolder) {
   const options = config(folder);
   return [
-    context.asAbsolutePath("dist/ghostcode-mcp.cjs"),
+    context.asAbsolutePath("dist/deadwood-mcp.cjs"),
     folder.uri.fsPath,
     ...(options.entries ?? []).flatMap((item) => ["--entry", item]),
     ...(options.exclude ?? []).flatMap((item) => ["--exclude", item]),
@@ -50,7 +50,7 @@ export async function navigate(folder: vscode.WorkspaceFolder, finding: Finding)
     if (isAbsolute(rel) || rel === ".." || rel.startsWith(`..${sep}`)) throw new Error();
     await vscode.window.showTextDocument(uri, { selection: range(finding), preview: true });
   } catch {
-    void vscode.window.showWarningMessage("GhostCode could not open this location. Scan again.");
+    void vscode.window.showWarningMessage("Deadwood could not open this location. Scan again.");
   }
 }
 
@@ -70,7 +70,7 @@ export function publish(
       `${f.title} (${f.confidence} confidence)\n${f.explanation}\n${f.suggestedAction}`,
       level,
     );
-    d.source = "GhostCode";
+    d.source = "Deadwood";
     d.code = f.ruleId;
     const list = groups.get(f.path) ?? [];
     list.push(d);
@@ -104,7 +104,7 @@ export function startScan(context: vscode.ExtensionContext, folder: vscode.Works
       else reject(new Error(error));
     });
     worker.once("error", (err) => {
-      console.error("GhostCode worker failed", err);
+      console.error("Deadwood worker failed", err);
       stop();
       reject(new Error("The scan worker failed. Try excluding large directories."));
     });

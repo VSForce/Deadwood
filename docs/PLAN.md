@@ -1,6 +1,6 @@
-# GhostCode development plan
+# Deadwood development plan
 
-GhostCode is a local JS/TS static analyzer. The shared engine covers phases 0 and 1. The first VS Code and local MCP integrations use that engine today. Future phases still include broader analysis and editor work.
+Deadwood is a local JS/TS static analyzer. The shared engine covers phases 0 and 1. The first VS Code and local MCP integrations use that engine today. Future phases still include broader analysis and editor work.
 
 ## Phase 0 · Reproducible workspace
 

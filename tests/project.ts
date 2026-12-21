@@ -10,7 +10,7 @@ afterEach(() => {
 });
 
 export function project(files: Record<string, string>) {
-  const root = mkdtempSync(join(tmpdir(), "ghostcode-"));
+  const root = mkdtempSync(join(tmpdir(), "deadwood-"));
   owned.add(root);
   for (const [name, source] of Object.entries(files)) {
     const path = join(root, name);

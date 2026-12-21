@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Worker } from "node:worker_threads";
-import type { Report } from "@ghostcode/core";
+import type { Report } from "@deadwood/core";
 import { expect, it } from "vitest";
 
 function run(folder: string, entries: string[] = []) {
@@ -19,14 +19,14 @@ function run(folder: string, entries: string[] = []) {
 
 it("ships the user supplied mark and MCP implementation with the editor", () => {
   const manifest = JSON.parse(readFileSync("apps/vscode/package.json", "utf8"));
-  expect(manifest.contributes.views.ghostcode[0].type).toBe("webview");
-  expect(manifest.contributes.mcpServerDefinitionProviders[0].id).toBe("ghostcode.local");
+  expect(manifest.contributes.views.deadwood[0].type).toBe("webview");
+  expect(manifest.contributes.mcpServerDefinitionProviders[0].id).toBe("deadwood.local");
   expect(
     readFileSync("apps/vscode/dist/ghost.png").equals(readFileSync("docs/assets/ghost.png")),
   ).toBe(true);
   expect(
-    readFileSync("apps/vscode/dist/ghostcode-mcp.cjs").equals(
-      readFileSync("apps/mcp/dist/ghostcode-mcp.cjs"),
+    readFileSync("apps/vscode/dist/deadwood-mcp.cjs").equals(
+      readFileSync("apps/mcp/dist/deadwood-mcp.cjs"),
     ),
   ).toBe(true);
 });

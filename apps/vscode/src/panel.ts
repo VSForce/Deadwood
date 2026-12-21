@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { Report } from "@ghostcode/core";
+import type { Report } from "@deadwood/core";
 import * as vscode from "vscode";
 
 export interface PanelState {
@@ -35,9 +35,9 @@ export class Panel implements vscode.WebviewViewProvider {
       webview.onDidReceiveMessage((msg) => {
         if (msg?.action === "ready") this.update();
         else if (msg?.action === "open" && typeof msg.id === "string")
-          void vscode.commands.executeCommand("ghostcode.openFinding", msg.id);
+          void vscode.commands.executeCommand("deadwood.openFinding", msg.id);
         else if (actions.has(msg?.action))
-          void vscode.commands.executeCommand(`ghostcode.${msg.action}`);
+          void vscode.commands.executeCommand(`deadwood.${msg.action}`);
       }),
     ];
     view.onDidDispose(() => {
@@ -52,7 +52,7 @@ export class Panel implements vscode.WebviewViewProvider {
 <link rel="stylesheet" href="${asset(media, "panel.css")}">
 </head><body>
 <header><img alt="" width="44" height="44" src="${asset(dist, "ghost.png")}">
-<div><h1>GhostCode</h1><span id="folder"></span></div></header>
+<div><h1>Deadwood</h1><span id="folder"></span></div></header>
 <div class="buttons"><button class="primary" id="scan">Scan workspace</button><button id="file">Current file</button></div>
 <div role="status" aria-live="polite" id="status"></div>
 <main id="results"></main>

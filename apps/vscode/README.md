@@ -1,6 +1,6 @@
-# GhostCode
+# Deadwood
 
-Find unused imports, unused declarations and files unreachable from known entry points in JavaScript and TypeScript projects. GhostCode shows the evidence for each candidate so you can decide what to keep.
+Find unused imports, unused declarations and files unreachable from known entry points in JavaScript and TypeScript projects. Deadwood shows the evidence for each candidate so you can decide what to keep.
 
 ## Review a project
 
@@ -14,17 +14,17 @@ Scans run in a separate worker. Use **Cancel scan** to stop a scan and **Clear**
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `ghostcode.scanOnSave` | `false` | Rescan the folder after saving a source file. |
-| `ghostcode.entryPoints` | `[]` | Add project-relative entry files such as a separate scheduled job. |
-| `ghostcode.exclude` | `[]` | Skip additional paths using gitignore-style patterns. |
-| `ghostcode.enableMcp` | `true` | Offer a local MCP definition for each trusted folder. |
+| `deadwood.scanOnSave` | `false` | Rescan the folder after saving a source file. |
+| `deadwood.entryPoints` | `[]` | Add project-relative entry files such as a separate scheduled job. |
+| `deadwood.exclude` | `[]` | Skip additional paths using gitignore-style patterns. |
+| `deadwood.enableMcp` | `true` | Offer a local MCP definition for each trusted folder. |
 
 ## Local MCP
 
-An MCP client can start the bundled analyzer over standard input and output. No hosting or HTTP port is required. Use **Copy MCP config** for an external client with Node.js 22.13+. See the [setup guide](https://github.com/VSForce/GhostCode/blob/main/apps/mcp/README.md).
+An MCP client can start the bundled analyzer over standard input and output. No hosting or HTTP port is required. Use **Copy MCP config** for an external client with Node.js 22.13+. See the [setup guide](https://github.com/VSForce/Deadwood/blob/main/apps/mcp/README.md).
 
-- Ask for `ghostcode_scan` with `{"limit":0}` to see coverage and totals. You can then request a short page of matching findings.
-- Ask for `ghostcode_explain` with one finding ID to see its evidence and suggested checks.
+- Ask for `deadwood_scan` with `{"limit":0}` to see coverage and totals. You can then request a short page of matching findings.
+- Ask for `deadwood_explain` with one finding ID to see its evidence and suggested checks.
 
 ## Privacy and limits
 
@@ -32,4 +32,4 @@ The analyzer uses saved files and never executes project code or edits files. It
 
 When coverage is partial, the scanner pauses the unreachable-file check. Dynamic imports, external consumers and framework conventions may conceal real uses. Inspect initialization effects and run tests before removing code.
 
-[Source](https://github.com/VSForce/GhostCode) · [Report an issue](https://github.com/VSForce/GhostCode/issues) · [MIT license](https://github.com/VSForce/GhostCode/blob/main/LICENSE)
+[Source](https://github.com/VSForce/Deadwood) · [Report an issue](https://github.com/VSForce/Deadwood/issues) · [MIT license](https://github.com/VSForce/Deadwood/blob/main/LICENSE)

@@ -1,9 +1,9 @@
 {
-  "name": "@ghostcode/cli",
+  "name": "@deadwood/cli",
   "license": "MIT",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "bin": { "ghostcode": "./dist/index.js" },
-  "dependencies": { "@ghostcode/core": "workspace:*" }
+  "bin": { "deadwood": "./dist/index.js" },
+  "dependencies": { "@deadwood/core": "workspace:*" }
 }
