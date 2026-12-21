@@ -1,10 +1,17 @@
 <p align="center">
-  <img src="docs/assets/ghostcode.svg" width="100%" alt="GhostCode — Find the code your AI left behind." />
+  <img src="docs/assets/ghost.png" width="160" height="160" alt="GhostCode logosu" />
 </p>
 
-# GhostCode
+<h1 align="center">GhostCode</h1>
 
-[English](README.md) · [Geliştirme planı](docs/PLAN.md) · [Doğrulama ve sınırlar](docs/STATUS.md) · [MIT lisansı](LICENSE)
+<p align="center">
+  <strong>Yapay zekânın geride bıraktığı kodu bul.</strong><br/>
+  JavaScript ve TypeScript için yerel statik analiz
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> · <a href="#hızlı-başlangıç">Hızlı başlangıç</a> · <a href="docs/PLAN.md">Geliştirme planı</a> · <a href="docs/STATUS.md">Doğrulama ve sınırlar</a> · <a href="LICENSE">MIT</a>
+</p>
 
 GhostCode, JavaScript ve TypeScript depolarında kullanılmıyor olabilecek import ve bildirimleri, ayrıca bilinen giriş noktalarından erişilemeyen dosyaları gösterir. Sonuçlar insan incelemesi içindir. GhostCode kodu kimin yazdığını belirlemez, dosyaları değiştirmez ve taranan projeyi çalıştırmaz.
 
@@ -28,6 +35,16 @@ node apps/cli/dist/index.js scan tests/fixtures/clean --format json
 ```
 
 İlk örnekte `stale`, `spare`, `abandoned` ve `src/legacy.js` için dört aday bulunur. İkinci örnekte `findings` boş olmalıdır. Derlenmiş CLI mevcutsa doğrudan tarama komutlarını kullanabilirsiniz. Kaynağı değiştirdiğinizde `pnpm run build` ile yeniden derleyin.
+
+```mermaid
+flowchart LR
+    start["start.ts"] --> api["lib/api.ts"]
+    start --> init["install.js"]
+    start -.-> lazy["lazy.ts"]
+    old["legacy.js"]
+    style start fill:#65f6cb,color:#092220,stroke:#378675
+    style old fill:#271e22,color:#ffbe8b,stroke:#f5ae78,stroke-dasharray:5 4
+```
 
 [Gerçek JSON raporunu inceleyin](docs/examples/mixed.json). Örneğin sisteminiz `legacy.js` dosyasını ayrı bir görev olarak çalıştırıyorsa onu ek bir başlangıç noktası olarak tanımlayın.
 

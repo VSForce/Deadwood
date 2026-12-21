@@ -1,13 +1,17 @@
 <p align="center">
-  <img src="docs/assets/ghostcode.svg" width="100%" alt="GhostCode — Find the code your AI left behind." />
+  <img src="docs/assets/ghost.png" width="160" height="160" alt="GhostCode logo" />
+</p>
+
+<h1 align="center">GhostCode</h1>
+
+<p align="center">
+  <strong>Find the code your AI left behind.</strong><br/>
+  Local static analysis for JavaScript and TypeScript
 </p>
 
 <p align="center">
-  <strong>Local static analysis for JavaScript and TypeScript</strong><br/>
   <a href="README.tr.md">Türkçe</a> · <a href="#quick-start">Quick start</a> · <a href="#read-a-real-scan">Example</a> · <a href="docs/PLAN.md">Roadmap</a> · <a href="LICENSE">MIT</a>
 </p>
-
-# GhostCode
 
 After a refactor, the new entry point works. Does anything still load the old module? GhostCode follows imports and symbol references to find code worth reviewing. Each finding includes a source location, evidence, confidence, limitations and a suggested check.
 
@@ -35,6 +39,16 @@ node apps/cli/dist/index.js scan ../my-app --exclude "examples/**" --format json
 ## Read a real scan
 
 The [mixed fixture](tests/fixtures/mixed) has five source files. Its [entry point](tests/fixtures/mixed/src/start.ts) calls `run`, loads `install.js` for side effects and imports `lazy.js` dynamically. GhostCode follows all three paths. It finds four candidates.
+
+```mermaid
+flowchart LR
+    start["start.ts"] --> api["lib/api.ts"]
+    start --> init["install.js"]
+    start -.-> lazy["lazy.ts"]
+    old["legacy.js"]
+    style start fill:#65f6cb,color:#092220,stroke:#378675
+    style old fill:#271e22,color:#ffbe8b,stroke:#f5ae78,stroke-dasharray:5 4
+```
 
 | Location | Candidate | Why it surfaced |
 | --- | --- | --- |
