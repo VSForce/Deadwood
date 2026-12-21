@@ -5,36 +5,34 @@
 <h1 align="center">GhostCode</h1>
 
 <p align="center">
-  <strong>Yapay zekânın geride bıraktığı kodu bul.</strong><br/>
-  JavaScript ve TypeScript için yerel statik analiz
+  <strong>Kod değişikliklerinden sonra geride kalan parçaları bul.</strong><br/>
+  JavaScript ve TypeScript · VS Code eklentisi · Yerel MCP
 </p>
 
 <p align="center">
   <a href="README.md">English</a> · <a href="#hızlı-başlangıç">Hızlı başlangıç</a> · <a href="docs/PLAN.md">Geliştirme planı</a> · <a href="docs/STATUS.md">Doğrulama ve sınırlar</a> · <a href="LICENSE">MIT</a>
 </p>
 
-GhostCode, JavaScript ve TypeScript depolarında kullanılmıyor olabilecek import ve bildirimleri, ayrıca bilinen giriş noktalarından erişilemeyen dosyaları gösterir. Sonuçlar insan incelemesi içindir. GhostCode kodu kimin yazdığını belirlemez, dosyaları değiştirmez ve taranan projeyi çalıştırmaz.
+Eski modülü hâlâ çağıran bir yer var mı? GhostCode importları ve sembol başvurularını izler. **Kullanılmayan importları, kullanılmayan bildirimleri ve bilinen giriş noktalarından ulaşılamayan dosyaları** incelemeniz için listeler.
 
-## Kod incelemesinde nasıl kullanılır?
+| Nerede kullanılır? | Ne sağlar? |
+| --- | --- |
+| [VS Code](apps/vscode/README.md) | Yan panel, Problems görünümünde uyarılar, ilgili satıra geçiş ve bulgunun dayandığı kanıtlar. |
+| [Yerel MCP](apps/mcp/README.md) | Kodlama asistanı için kısa özet, filtrelenmiş sonuçlar ve seçilen bulguya özel açıklama. |
 
-Yeni bir giriş noktası yazdıktan sonra eski modülün hâlâ çağrılıp çağrılmadığını merak ediyorsanız GhostCode ile tarayın. Araç dosya yollarını, ilgili satırları ve hangi kullanımları bulamadığını gösterir. Harici görevleri ve başlangıçta çalışan kodu kontrol ettikten sonra değişikliğe karar verebilirsiniz.
-
-**Yerel tarama model tokenı tüketmez.** Bir kodlama ajanına yalnızca ilgili bulguları ve dosyaları vermek daha az bağlam kullanmasına yardımcı olabilir. GhostCode ajanın bağlamını otomatik değiştirmez, tüketimi ölçmez ve belirli bir tasarruf oranı garanti etmez.
+İkisi de aynı analiz motorunu kullanır. Tarama bilgisayarınızda çalışır. API anahtarı veya sunucu kiralamanız gerekmez. GhostCode taranan projenin kodunu çalıştırmaz ve dosyalarınızı değiştirmez.
 
 ## Hızlı başlangıç
 
-Node.js 22.13 veya üzeri ve pnpm 11.18.0 kullanın. Komutları GhostCode kök klasöründen çalıştırın. İlk kurulum için paket kayıt deposuna erişim gerekebilir. Kurulumdan sonra tarama çevrimdışı çalışır.
+1. GhostCode VSIX dosyasını edinin veya [kaynaktan oluşturun](#geliştirme). VS Code masaüstünde (1.105 veya üzeri) **Extensions → … → Install from VSIX…** yoluyla dosyayı seçin.
+2. Güvendiğiniz yerel proje klasörünü açın. Değişikliklerinizi kaydedin ve soldaki hayalet simgesine tıklayın.
+3. **Scan workspace** ile klasörü tarayın. Ada, kurala veya yola göre filtreleyin. Bulguya tıklayarak ilgili satıra gidin. Güven düzeyini genişleterek kanıtları ve sınırlamaları inceleyin.
 
-```sh
-git clone https://github.com/VSForce/GhostCode.git
-cd GhostCode
-pnpm install --frozen-lockfile
-pnpm run verify
-node apps/cli/dist/index.js scan tests/fixtures/mixed
-node apps/cli/dist/index.js scan tests/fixtures/clean --format json
-```
+**Current file** seçeneği, başvuruları çözmek için klasörün tamamını tarar ve yalnızca açık dosyanın sonuçlarını gösterir. Kaydettikten sonra yeniden tarama için `ghostcode.scanOnSave` ayarını açabilirsiniz. Bu özellik varsayılan olarak kapalıdır.
 
-İlk örnekte `stale`, `spare`, `abandoned` ve `src/legacy.js` için dört aday bulunur. İkinci örnekte `findings` boş olmalıdır. Derlenmiş CLI mevcutsa doğrudan tarama komutlarını kullanabilirsiniz. Kaynağı değiştirdiğinizde `pnpm run build` ile yeniden derleyin.
+## Örnek tarama
+
+[Örnek proje klasörünü](tests/fixtures/mixed) doğrudan VS Code’da açıp tarayın. Beş dosyada dört aday görünür. `stale` kullanılmayan bir import, `spare` ve `abandoned` kullanılmayan bildirimlerdir. `legacy.js` dosyasına giriş noktasından ulaşan bir yol bulunamaz.
 
 ```mermaid
 flowchart LR
@@ -46,32 +44,23 @@ flowchart LR
     style old fill:#271e22,color:#ffbe8b,stroke:#f5ae78,stroke-dasharray:5 4
 ```
 
-[Gerçek JSON raporunu inceleyin](docs/examples/mixed.json). Örneğin sisteminiz `legacy.js` dosyasını ayrı bir görev olarak çalıştırıyorsa onu ek bir başlangıç noktası olarak tanımlayın.
+Sisteminiz `legacy.js` dosyasını ayrı bir görev olarak çalıştırıyorsa `ghostcode.entryPoints` listesine `src/legacy.js` ekleyip yeniden tarayın. Dosya uyarısı kaybolur ve üç aday kalır. `install.js` yan etkisi için yüklenir. `lazy.ts` sabit bir dosya adıyla dinamik olarak çağrılır. İkisi de erişilebilir kabul edilir.
 
-```sh
-node apps/cli/dist/index.js scan tests/fixtures/mixed --entry src/legacy.js
-```
+[İlk taramanın JSON raporunu](docs/examples/mixed.json) inceleyebilir ve [temiz örnekte](tests/fixtures/clean) sıfır aday döndüğünü kontrol edebilirsiniz.
 
-Bu komutla dosya uyarısı kaybolur ve üç aday kalır. `install.js` yalnızca yan etkisi için yüklendiği, `lazy.ts` ise sabit bir dosya adıyla dinamik olarak çağrıldığı için ikisi de erişilebilir kabul edilir.
+## Yerel MCP ve token kullanımı
 
-## Kendi projenizi tarayın
+Eklenti her güvenilir yerel klasör için VS Code’a bir MCP tanımı sunar. İstemci ihtiyacı olduğunda paketteki işlemi başlatır ve standart girdi/çıktı üzerinden iletişim kurar. Ağ portu açılmaz. Otomatik keşfi `ghostcode.enableMcp` ile kapatabilirsiniz.
 
-```powershell
-node apps/cli/dist/index.js scan "C:\Projeler\uygulama" --format json
-node apps/cli/dist/index.js scan "C:\Projeler\uygulama" --entry src/start.ts --exclude "examples/**"
-```
+Başka bir istemci için **Copy MCP config** ile ayarları kopyalayın veya [bağımsız kurulum rehberine](apps/mcp/README.md) bakın. Kopyalanan ayarlar kurulu eklentinin dosyasını kullanır. Harici istemci için Node.js 22.13 veya üzeri gerekir.
 
-| Seçenek | Davranış |
+| İstek | Araç çağrısı |
 | --- | --- |
-| `scan [klasör]` | Varsayılan hedef geçerli klasördür. |
-| `--format text` veya `--format json` | Varsayılan çıktı metindir. JSON modunda stdout tek bir rapor içerir. |
-| `--entry dosya` | Tarama köküne göre ek giriş noktası tanımlar. Otomatik bulunan kökler korunur. |
-| `--include desen`, `--exclude desen` | Gitignore desenleriyle dosya seçimini daraltır. Desenleri tırnak içine alın. |
-| `--version`, `--help` | Sürümü veya kullanım bilgisini gösterir. |
+| Önce kapsamı ve sayıları göster | `ghostcode_scan({"limit":0})` |
+| Ulaşılamayan ilk üç dosyayı getir | `ghostcode_scan({"rule":"orphan-file","limit":3})` |
+| Bir bulgunun kanıtlarını açıkla | `ghostcode_explain({"id":"<bulgunun kimliği>"})` |
 
-Son üç yol seçeneği tekrarlanabilir. Dahil etme deseni, Git tarafından dışlanan veya güvenlik için atlanan dosyaları geri eklemez. Kapsamı daraltmak bazı kullanımları görünmez kılabilir.
-
-Çıkış kodu **0** taramanın sonuç ürettiğini belirtir. Bulgular ve kısmi kapsam da bu kodu döndürür. **1** tarama hatası, **2** kullanım hatasıdır. Hatalar stderr'e yazılır.
+**Yerel tarama model tokenı tüketmez.** İstemci sonuçları modele ilettiğinde token harcanabilir. Dosya yolları ve sembol adları da paylaşılabilir. Önce özeti, ardından yalnızca ilgili bulguları istemek bağlamı küçültebilir. GhostCode tüketimi ölçmez ve sabit bir tasarruf oranı garanti etmez.
 
 ## Bulguları yorumlama
 
@@ -83,22 +72,22 @@ Son üç yol seçeneği tekrarlanabilir. Dahil etme deseni, Git tarafından dı�
 
 `coverage: "partial"` görülürse önce `diagnostics` alanına bakın. Bu durumda dosya erişilebilirliği kuralı durur, kalan bulguların güven düzeyi düşer. `complete` yalnızca seçilen dosyalarda ve desteklenen analiz kapsamında kayıtlı bir eksik olmadığını gösterir. Güven düzeyi istatistiksel olasılık değildir.
 
-## Çekirdeği kullanma
-
-```ts
-import { analyzeProject, scan } from "@ghostcode/core";
-
-const report = scan("tests/fixtures/mixed");
-const { graph } = analyzeProject("tests/fixtures/clean");
-```
-
-`scan` rapor döndürür. `analyzeProject` aynı raporu ve dosya, modül, sembol düğümlerini içeren bağımlılık grafını döndürür. [JSON sözleşmesi](docs/REPORT.md) ve [TypeScript tipleri](packages/core/src/types.ts) alanları tanımlar.
+Dinamik yükleme ve dış tüketiciler kullanımları gizleyebilir. Tarama en fazla 2.500 kaynak dosyası, dosya başına 1 MiB ve toplam 32 MiB girdiyi kapsar. GhostCode kodun kim tarafından yazıldığını belirlemez veya otomatik silme yapmaz. Python ve oturum karşılaştırması [geliştirme planında](docs/PLAN.md) yer alıyor.
 
 ## Geliştirme
 
-- `pnpm run typecheck` kaynak ve test tiplerini doğrular.
-- `pnpm run lint` Biome ile kodu ve biçimi denetler.
-- `pnpm run test` çekirdeği ve CLI'ı derleyip Vitest'i çalıştırır. Testler geçici dizin bağlantısı oluşturabilmelidir.
-- `pnpm run verify` bu kontrolleri tek komutta çalıştırır.
+Kaynaktan derlemek için Node.js 22.13 veya üzeri ve pnpm 11.18.0 kullanın. Aşağıdaki komutlar dosyaları yerelde oluşturur.
 
-Test projeleri yalnızca tarama girdisidir. Vitest test seçimi `tests/*.test.ts` ile sınırlıdır. Paketler henüz yayımlanmadı. VS Code eklentisi, Python ve Agent Audit ileriki aşamalardadır.
+```sh
+git clone https://github.com/VSForce/GhostCode.git
+cd GhostCode
+pnpm install --frozen-lockfile
+pnpm run verify
+pnpm run package:vsix
+```
+
+- `dist/ghostcode.vsix` eklentiyi, analiz motorunu ve yerel MCP bileşenini içerir.
+- `apps/mcp/dist/ghostcode-mcp.cjs` bağımsız MCP dosyasıdır. Dağıtırken `THIRD-PARTY-NOTICES.txt` ve MIT lisansını yanında tutun.
+- `verify` tipleri ve biçimi denetler, projeyi derler ve testleri çalıştırır. Testler için geçici dizin bağlantısı oluşturma izni gerekir. [VS Code testi](tests/host.cjs) ayrıca çalıştırılır.
+
+[JSON sözleşmesi](docs/REPORT.md) · [Doğrulama ve sınırlar](docs/STATUS.md) · [MIT lisansı](LICENSE)

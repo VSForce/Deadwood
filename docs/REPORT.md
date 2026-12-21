@@ -1,6 +1,6 @@
 # JSON raporu · v1
 
-`node apps/cli/dist/index.js scan tests/fixtures/clean --format json` komutu tek bir JSON nesnesi üretir. Alanların güncel tipleri [types.ts](../packages/core/src/types.ts) dosyasındadır.
+Bu belge çekirdeğin tam raporunu açıklar. [Örnek rapor](examples/mixed.json) ve [TypeScript tipleri](../packages/core/src/types.ts) alanları gösterir. Geliştirici testleri için korunan `apps/cli` bu raporu JSON olarak üretir. [Yerel MCP araçları](../apps/mcp/README.md) özet ve tekil açıklama için ayrı yanıtlar döndürür.
 
 | Alan | Anlamı |
 | --- | --- |

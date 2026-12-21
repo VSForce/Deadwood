@@ -1,0 +1,168 @@
+{
+  "name": "ghostcode",
+  "type": "module",
+  "displayName": "GhostCode",
+  "description": "Find unused JS/TS code with local scans, editor diagnostics, evidence and a read-only MCP server.",
+  "version": "0.1.0",
+  "publisher": "VSForce",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VSForce/GhostCode.git"
+  },
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "typescript",
+    "javascript",
+    "unused",
+    "mcp",
+    "dead code"
+  ],
+  "icon": "dist/ghost.png",
+  "main": "./dist/extension.cjs",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ghostcode",
+          "title": "GhostCode",
+          "icon": "media/ghost.svg"
+        }
+      ]
+    },
+    "views": {
+      "ghostcode": [
+        {
+          "id": "ghostcode.findings",
+          "name": "Workspace",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "ghostcode.scan",
+        "title": "Scan Workspace",
+        "category": "GhostCode",
+        "icon": "$(search)"
+      },
+      {
+        "command": "ghostcode.currentFile",
+        "title": "Scan Current File",
+        "category": "GhostCode",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "ghostcode.cancel",
+        "title": "Cancel Scan",
+        "category": "GhostCode",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "ghostcode.clear",
+        "title": "Clear Findings",
+        "category": "GhostCode",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "ghostcode.copyMcp",
+        "title": "Copy MCP Configuration",
+        "category": "GhostCode",
+        "icon": "$(copy)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "ghostcode.scan",
+          "when": "view == ghostcode.findings && !ghostcode.busy",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ghostcode.cancel",
+          "when": "view == ghostcode.findings && ghostcode.busy",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ghostcode.currentFile",
+          "when": "view == ghostcode.findings"
+        },
+        {
+          "command": "ghostcode.clear",
+          "when": "view == ghostcode.findings"
+        },
+        {
+          "command": "ghostcode.copyMcp",
+          "when": "view == ghostcode.findings"
+        }
+      ]
+    },
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "ghostcode.local",
+        "label": "GhostCode"
+      }
+    ],
+    "configuration": {
+      "title": "GhostCode",
+      "properties": {
+        "ghostcode.scanOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Rescan the saved file’s workspace folder after a short delay."
+        },
+        "ghostcode.entryPoints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "resource",
+          "description": "Additional entry files relative to the workspace folder."
+        },
+        "ghostcode.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "resource",
+          "description": "Additional gitignore-style exclusion patterns."
+        },
+        "ghostcode.enableMcp": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "Offer one read-only GhostCode MCP server per local workspace folder. The client controls startup."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@ghostcode/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/vscode": "1.105.0"
+  }
+}
