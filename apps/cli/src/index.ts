@@ -73,7 +73,7 @@ function textReport(report: Report) {
 }
 
 function main(args: string[]) {
-  if (args.length === 1 && args[0] === "--version") return console.log(VERSION);
+  if (args.length === 1 && ["--version", "-v"].includes(args[0] ?? "")) return console.log(VERSION);
   if (args.length === 1 && ["--help", "-h"].includes(args[0] ?? "")) return console.log(usage);
   const { root, format, options } = parse(args);
   const report = scan(root, options);
