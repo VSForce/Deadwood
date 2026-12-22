@@ -112,4 +112,4 @@ pnpm run package:vsix
 
 The [core](packages/core/src) exposes a [typed report and graph](packages/core/src/types.ts). For false positives, include a minimal sanitized project, relevant settings and expected behavior.
 
-[MIT License](LICENSE) · © 2026 VSForce and Deadwood contributors.
+[MIT License](LICENSE) · © 2026 [VSForce](https://github.com/VSForce) ([@k1yr5](https://github.com/k1yr5), [@Burak-ML](https://github.com/Burak-ML)) and Deadwood contributors.
